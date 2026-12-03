@@ -60,8 +60,9 @@ import './main.css';
 	const activePill = testCasePills
 		? testCasePills.querySelector( '.promptbench-pill.is-active' )
 		: null;
-	let currentTestCase = activePill
-		? testCases[ activePill.dataset.testcase ]
+	let currentTestCaseId = activePill ? activePill.dataset.testcase : null;
+	let currentTestCase = currentTestCaseId
+		? testCases[ currentTestCaseId ]
 		: null;
 
 	if ( testCasePills ) {
@@ -81,6 +82,7 @@ import './main.css';
 			if ( expectedWrap ) {
 				expectedWrap.style.display = testCase.expected ? '' : 'none';
 			}
+			currentTestCaseId = pill.dataset.testcase;
 			currentTestCase = testCase;
 
 			resetOutputPanels();
@@ -249,6 +251,10 @@ import './main.css';
 			'exact_match',
 			currentTestCase && currentTestCase.exact_match ? '1' : ''
 		);
+		body.append(
+			'omit_temperature',
+			currentTestCaseId === 'custom_prompt' ? '1' : ''
+		);
 
 		fetch( promptbenchData.ajaxUrl, { method: 'POST', body: body } )
 			.then( function ( r ) {
@@ -322,6 +328,7 @@ import './main.css';
 		body.append( 'system', testCase.system || '' );
 		body.append( 'prompt', testCase.user || '' );
 		body.append( 'exact_match', testCase.exact_match ? '1' : '' );
+		body.append( 'omit_temperature', id === 'custom_prompt' ? '1' : '' );
 
 		return fetch( promptbenchData.ajaxUrl, { method: 'POST', body: body } )
 			.then( function ( r ) {
