@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ne_NP\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-04T16:09:47+00:00\n"
+"POT-Creation-Date: \n"
 "Project-Id-Version: Promptbench 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/promptbench\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-08-26T04:40:46+00:00\n"
-"Language: ne_NP\n"
-"X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: promptbench\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: promptbench.php:3
@@ -109,15 +109,15 @@ msgstr "अनधिकृत।"
 msgid "WordPress AI client not available."
 msgstr "वर्डप्रेस एआई क्लाइन्ट उपलब्ध छैन।"
 
-#: app/Admin/Admin_Page.php:237
+#: app/Admin/Admin_Page.php:238
 msgid "Prompt is required."
 msgstr "प्रम्प्ट आवश्यक छ।"
 
-#: app/Admin/Admin_Page.php:243
+#: app/Admin/Admin_Page.php:244
 msgid "No AI provider is configured."
 msgstr "कुनै एआई प्रोभाइडर कन्फिगर गरिएको छैन।"
 
-#: app/Admin/Admin_Page.php:253
+#: app/Admin/Admin_Page.php:254
 msgid "Unexpected response from AI provider."
 msgstr "एआई प्रोभाइडरबाट अनपेक्षित प्रतिक्रिया आयो।"
 
