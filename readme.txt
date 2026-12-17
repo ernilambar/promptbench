@@ -4,7 +4,7 @@ Contributors: nilambar
 Tags: ai, prompt, ai client, connector, debug
 Requires at least: 7.0
 Tested up to: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -60,6 +60,11 @@ Tools → Promptbench in wp-admin.
 Yes, via the `promptbench_test_cases` filter.
 
 == Changelog ==
+
+= 1.0.2 - 2026-12-17 =
+* Added: Country Capitals (JSON) test case
+* Changed: Tighten country facts prompts to require different major cities in Nepal
+* Changed: Omit temperature for the custom prompt test case
 
 = 1.0.1 - 2026-08-07 =
 * Added: Bulk run button to run all tests at once
