@@ -4,7 +4,8 @@ Test AI prompts from the WordPress admin.
 
 [![Latest release](https://img.shields.io/github/v/release/ernilambar/promptbench?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/promptbench/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/promptbench/php-lint.yml?branch=main&style=flat&logo=github&label=CI)](https://github.com/ernilambar/promptbench/actions/workflows/php-lint.yml)
-[![PHP 8.0+, WordPress 7.0+](https://img.shields.io/badge/PHP%208.0%2B-WordPress%207.0%2B-007ec6?style=flat&logo=wordpress)](#requirements)
+[![PHP 8.0+](https://img.shields.io/badge/PHP%208.0%2B-007ec6?style=flat&logo=php&logoColor=white)](#requirements)
+[![WordPress 7.0+](https://img.shields.io/badge/WordPress%207.0%2B-007ec6?style=flat&logo=wordpress)](#requirements)
 [![License](https://img.shields.io/github/license/ernilambar/promptbench?style=flat&label=License&color=007ec6)](LICENSE)
 
 Requires an AI provider configured via the WordPress AI Client.
