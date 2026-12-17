@@ -62,9 +62,9 @@ Yes, via the `promptbench_test_cases` filter.
 == Changelog ==
 
 = 1.0.1 - 2026-08-07 =
-* Added: bulk run button to run all tests at once
+* Added: Bulk run button to run all tests at once
 
-= 1.0.0 - 2026-08-067 =
+= 1.0.0 - 2026-08-06 =
 * Initial release
 
 == Upgrade Notice ==
