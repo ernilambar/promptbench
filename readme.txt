@@ -63,7 +63,6 @@ Yes, via the `promptbench_test_cases` filter.
 
 = 1.0.2 - 2026-12-17 =
 * Added: Country Capitals (JSON) test case
-* Changed: Tighten country facts prompts to require different major cities in Nepal
 * Changed: Omit temperature for the custom prompt test case
 
 = 1.0.1 - 2026-08-07 =
