@@ -2,9 +2,8 @@
 /**
  * CLI: run test cases against any OpenAI-compatible endpoint and auto-score exact-match cases.
  *
- * Usage: php bin/bench.php [--base-url=http://localhost:11434/v1] [--api-key-env=NAME] <model> [<model>...]
- * Ollama: http://localhost:11434/v1 (default). LM Studio: http://localhost:1234/v1.
- * Remote: --api-key-env names the environment variable holding the key, e.g. DEEPSEEK_API_KEY.
+ * Usage: php bin/bench.php [--base-url=URL] [--api-key-env=NAME] <model> [<model>...]
+ * Run with --help for all options, output format and exit codes.
  *
  * @package Nilambar\Promptbench
  */
@@ -44,22 +43,78 @@ function promptbench_bench_normalize( string $value ): string {
 	return ( null !== $decoded || 'null' === $value ) ? (string) json_encode( $decoded ) : $value;
 }
 
+$promptbench_usage = "Usage: php bin/bench.php [--base-url=URL] [--api-key-env=NAME] <model> [<model>...]\n";
+
+$promptbench_help = $promptbench_usage . <<<'HELP'
+
+Run every case in cases/*.php against one or more models on an OpenAI-compatible
+chat completions endpoint, auto-score exact-match cases, and write a Markdown report.
+
+Arguments:
+  <model>               Model ID as the endpoint expects it. Repeat to compare models.
+
+Options:
+  --base-url=URL        API base URL; /chat/completions is appended.
+                        Default: http://localhost:11434/v1 (Ollama).
+                        LM Studio: http://localhost:1234/v1
+                        OpenCode Go: https://opencode.ai/zen/go/v1 (adds x-opencode-session header)
+  --api-key-env=NAME    Name of the environment variable holding the API key, sent as
+                        "Authorization: Bearer <key>". Omit for local servers. The key is
+                        never printed or accepted on the command line.
+  --help, -h            Show this help and exit.
+  --version, -v         Show the version and exit.
+
+Examples:
+  php bin/bench.php gemma4:e2b-it-qat
+  php bin/bench.php gemma4:e2b-it-qat qwen3:4b
+  php bin/bench.php --base-url=https://api.deepseek.com/v1 --api-key-env=DEEPSEEK_API_KEY deepseek-chat
+
+Scoring:
+  PASS/FAIL  Exact-match cases: response compared to expected_value (JSON is compared
+             after normalizing whitespace). Temperature 0.
+  MANUAL     Open-ended cases: grade by hand against the "expected" text in the report.
+             Temperature 0.2.
+
+Output:
+  stdout     One block per case: "### <model> | <case> | <status> | <n> tok/s", then the response.
+  Report     .bench-reports/<YYYY-MM-DD_HH-MM-SS>_<models>.md (local time, gitignored), with
+             summary, per-case grid, expected text and full responses. Path printed last.
+  tok/s      Wall-clock: completion tokens / request time, including prompt processing
+             and network. Compare only runs against the same endpoint.
+
+Exit codes:
+  0  Run completed (failed cases do not change the exit code).
+  1  Bad arguments, missing API key variable, or endpoint unreachable.
+
+HELP;
+
 $promptbench_base_url = 'http://localhost:11434/v1';
 $promptbench_key_env  = '';
 $promptbench_models   = [];
 
 foreach ( array_slice( $argv, 1 ) as $promptbench_arg ) {
-	if ( str_starts_with( $promptbench_arg, '--base-url=' ) ) {
+	if ( in_array( $promptbench_arg, [ '--help', '-h' ], true ) ) {
+		echo $promptbench_help;
+		exit( 0 );
+	} elseif ( in_array( $promptbench_arg, [ '--version', '-v' ], true ) ) {
+		// Version comes from the plugin header; WordPress is not loaded.
+		preg_match( '/^\s*\*\s*Version:\s*(\S+)/m', (string) file_get_contents( dirname( __DIR__ ) . '/promptbench.php' ), $promptbench_match );
+		echo 'promptbench bench ' . ( $promptbench_match[1] ?? 'unknown' ) . "\n";
+		exit( 0 );
+	} elseif ( str_starts_with( $promptbench_arg, '--base-url=' ) ) {
 		$promptbench_base_url = rtrim( substr( $promptbench_arg, 11 ), '/' );
 	} elseif ( str_starts_with( $promptbench_arg, '--api-key-env=' ) ) {
 		$promptbench_key_env = substr( $promptbench_arg, 14 );
+	} elseif ( str_starts_with( $promptbench_arg, '-' ) ) {
+		fwrite( STDERR, "Unknown option: {$promptbench_arg}\n{$promptbench_usage}Run with --help for details.\n" );
+		exit( 1 );
 	} else {
 		$promptbench_models[] = $promptbench_arg;
 	}
 }
 
 if ( [] === $promptbench_models ) {
-	fwrite( STDERR, "Usage: php bin/bench.php [--base-url=http://localhost:11434/v1] [--api-key-env=NAME] <model> [<model>...]\n" );
+	fwrite( STDERR, $promptbench_usage . "Run with --help for details.\n" );
 	exit( 1 );
 }
 
