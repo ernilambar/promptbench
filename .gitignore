@@ -38,6 +38,7 @@ bin/strauss.phar
 *~
 
 # Project folders
+/.bench-reports/
 /build/
 /deploy/
 /node_modules/
