@@ -30,7 +30,7 @@ pnpm install
 - **PHP**: Tab indentation. Follows WordPress Coding Standards + `NilambarCodingStandard` + Slevomat rules. Use short array syntax `[]`. All `use` statements must be imported (no fully-qualified names in code), sorted alphabetically, no group use, no leading backslash. Text domain is `promptbench` — wrap all translatable strings in `__()`, `_e()`, etc.
 - **PHP minimum**: 8.0. Use typed properties, match expressions, named arguments, constructor promotion where appropriate.
 - **JS/CSS/JSON/MD**: Formatted by Prettier using the unmodified `@wordpress/prettier-config` (configured via the `prettier` field in `package.json`).
-- **Changelog**: Entries live in `readme.txt` (`== Changelog ==`, config `.flatlogrc.json`) and are managed with `npx --yes @nilambar/flatlog@3.1.0 <command> --file readme.txt`: `validate`, `bullet "<Prefix: text>"`, `release <version>`, `get-release-notes <version>`.
+- **Changelog**: Entries live in `readme.txt` (`== Changelog ==`, config `.flatlogrc.json`) and are managed with `npx --yes @nilambar/flatlog@3.4.0 <command> --file readme.txt`: `validate`, `bullet "<Prefix: text>"`, `release <version>`, `get-release-notes <version>`.
 
 ## Gotchas
 
